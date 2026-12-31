@@ -7,26 +7,46 @@ claim: An independent search of TESS-SPOC light curves gives 8 transiting planet
 claim_type: new discovery
 kind: exoplanet
 uat:
+  - Exoplanets
   - Transit photometry
-  - Exoplanet detection methods
 moving: false
 discoverer: "Maxim Brochin (@Brochin5671)"
 discovered_date: "2026-12-31"
 viewer: data-plot
+images:
+  cutout: null
+  fov_arcsec: 90
+  survey: dss2
 coords:
   ra_deg: 86.9228
   dec_deg: -62.44962
   epoch_mjd: null
 identifiers:
   - "TIC 149600256"
+  - "Gaia DR3 4758352318295855872"
   - "TIC 154906775"
+  - "Gaia DR3 1726573971070248960"
+  - "TYC 4637-584-1"
   - "TIC 229616260"
+  - "Gaia DR3 2265845357472872192"
   - "TIC 459981676"
+  - "Gaia DR3 1631179169717075712"
+  - "TYC 4194-992-1"
   - "TIC 264402311"
+  - "Gaia DR3 2284717375052468352"
+  - "BD+77 824"
+  - "TYC 4603-672-1"
   - "TIC 356699892"
+  - "Gaia DR3 1635779736822723968"
+  - "TYC 4197-675-1"
   - "TIC 140864913"
+  - "Gaia DR3 552153092834694912"
+  - "TYC 4515-1682-1"
   - "TIC 424426625"
+  - "Gaia DR3 2292689036215088640"
 summary_rows:
+  - label: paper
+    value: "https://doi.org/10.5281/zenodo.25845100"
   - label: shown here
     value: "TIC 149600256"
     dim: "15 transits"
@@ -79,11 +99,11 @@ known_check:
   date: "2026-12-31"
   sources: ["ExoFOP", "Zenodo", "GitHub", "Skydex", "SIMBAD", "arXiv", "OpenAlex", "Planet Hunters TESS forum"]
   result: "No earlier claim found for these signals. Signals others published first are listed with credit in the paper."
-reported_to: "not yet"
+reported_to: "Zenodo, https://doi.org/10.5281/zenodo.25845100"
 ---
 
 ## Plain-language summary
-These are 8 stars that dim a little at regular times, which could be planets passing in front of them. If they are real, the planets are 2.6 to 3.9 times as wide as Earth, and each goes around its star in 20 to 63 days.
+These are 8 stars that dim a little at regular times, which could be planets passing in front of them. If they are real, the planets are 2.6 to 3.9 times as wide as Earth, and each goes around its star in 20 to 63 days. The full paper is on Zenodo: [doi.org/10.5281/zenodo.25845100](https://doi.org/10.5281/zenodo.25845100).
 
 ## Introduction
 TESS watches most of the sky for about 27 days at a time, so planets with periods like these show few transits and are easily missed. I made DipScan, a custom program that searches for them automatically.
@@ -94,9 +114,20 @@ I searched 91,880 stars in TESS-SPOC sectors 1 to 86. DipScan finds repeating tr
 As a control, 7 of 2,992 light curves with no planet gave a signal, before judging. Claude (Anthropic) was used to assist with the analysis. I did all of the visual vetting.
 
 ## Results
-The table lists all 8 candidates, with the next transit of each. The chart shows TIC 149600256, which dims by 0.10% for 5.2 hours every 31.54 days. That is a radius of 3.9 Earths, and its false positive probability is 0.8%.
+| Star | Period (days) | Radius (Earths) | Transits | FPP | Next transit (UTC) |
+|---|---|---|---|---|---|
+| TIC 149600256 | 31.54 | 3.9 | 15 | 0.8% | 2027-01-20 20:14 |
+| TIC 154906775 | 38.93 | 3.6 | 7 | 1.1% | 2027-01-23 22:49 |
+| TIC 229616260 | 63.39 | 2.8 | 10 | 1.6% | 2027-02-07 12:37 |
+| TIC 459981676 | 27.42 | 3.1 | 23 | 1.8% | 2027-01-14 16:54 |
+| TIC 264402311 | 19.65 | 2.6 | 15 | 2.1% | 2027-01-11 11:24 |
+| TIC 356699892 | 48.55 | 2.8 | 15 | 2.8% | 2027-02-03 00:08 |
+| TIC 140864913 | 29.28 | 2.8 | 7 | 2.8% | 2027-01-18 22:33 |
+| TIC 424426625 | 54.82 | 2.8 | 16 | 7.3% | 2027-01-24 19:54 |
 
-I also found 18 signals that others had published first. They are independent rediscoveries, and the attached list credits each one. The paper also has 8 weaker candidates: https://doi.org/10.5281/zenodo.25845100
+FPP is the false positive probability from TRICERATOPS. The chart shows TIC 149600256, which dims by 0.10% for 5.2 hours every 31.54 days. That is a radius of 3.9 Earths, and its false positive probability is 0.8%.
+
+I also found 18 signals that others had published first. They are independent rediscoveries, and the attached list credits each one. The paper also has 8 weaker candidates.
 
 ## Discussion
-None of these is confirmed, and 123,319 more stars are still being searched. The false positive probabilities run between 0.8% and 7%, and they do not count noise, so some may be eclipsing binaries or noise. They use no high-resolution imaging, which would rule out close companion stars. Observing the next transit of each from the ground would show whether it repeats on time and on the right star.
+None of these is confirmed, and 123,319 more stars are still being searched. The false positive probabilities run between 0.8% and 7%, and they do not count noise, so some may be eclipsing binaries or noise. Gaia sees two images of TIC 140864913, and TIC 149600256 has another candidate at 11.50 days (Singh, GitHub). The probabilities use no high-resolution imaging, which would rule out close companion stars. Observing the next transit of each from the ground would show whether it repeats on time and on the right star.
