@@ -111,7 +111,7 @@ TESS watches most of the sky for about 27 days at a time, so planets with period
 ## Methods
 I searched 91,880 stars in TESS-SPOC sectors 1 to 86. DipScan finds repeating transits with the Transit Least Squares 2.0 library, for periods of 10 to 200 days. I took out likely eclipsing binaries and listed objects, then judged each signal by eye without the star's name, with artificial signals mixed in (32 of 34 judged correctly). Every candidate passed LEO-vetter and TRICERATOPS (false positive probability under 50%, and under 10% for a nearby star).
 
-As a control, 7 of 2,992 light curves with no planet gave a signal, before judging. Claude (Anthropic) was used to assist with the analysis. I did all of the visual vetting.
+As a control, 10 of 2,512 light curves with no planet gave a signal, before judging. Claude (Anthropic) was used to assist with the analysis. I did all of the visual vetting.
 
 ## Results
 | Star | Period (days) | Radius (Earths) | Transits | FPP | Next transit (UTC) |
@@ -130,4 +130,11 @@ FPP is the false positive probability from TRICERATOPS. The chart shows TIC 1496
 I also found 18 signals that others had published first. They are independent rediscoveries, and the attached list credits each one. The paper also has 8 weaker candidates.
 
 ## Discussion
-None of these is confirmed, and 123,319 more stars are still being searched. The false positive probabilities run between 0.8% and 7%, and they do not count noise, so some may be eclipsing binaries or noise. Gaia sees two images of TIC 140864913, and TIC 149600256 has another candidate at 11.50 days (Singh, GitHub). The probabilities use no high-resolution imaging, which would rule out close companion stars. Observing the next transit of each from the ground would show whether it repeats on time and on the right star.
+None of these is confirmed. The other 123,319 stars gave [2 more candidates](https://skydex.org/tess-independent-search-2-more-candidates-2027). The false positive probabilities run between 0.8% and 7%, and they do not count noise, so some may be eclipsing binaries or noise. Gaia sees two images of TIC 140864913, and TIC 149600256 has another candidate at 11.50 days (Singh, GitHub). The probabilities use no high-resolution imaging, which would rule out close companion stars. Observing the next transit of each from the ground would show whether it repeats on time and on the right star.
+
+## Corrections
+- **2027-01-01:** The control now counts only stars like the ones searched here. It was 7 of 2,992 light curves, which mixed in stars of the second search. At the new rate, about 370 of the signals found before judging may be noise, not about 200 as version 1 of the paper said.
+- **2027-01-01:** Gaia DR4 gives TIC 235935861, one of the paper's weaker candidates, a possible orbit of 2.38 days. It does not match the transits.
+- **2027-01-01:** I tested TIC 149600256 on TESS sectors 87 to 98, kept aside until then. The star dimmed at the predicted times, but random times matched too often (43%), so the test neither supports nor rules it out.
+
+Version 2 of the paper has these corrections. No candidate changed.
